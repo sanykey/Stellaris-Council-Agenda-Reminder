@@ -1,0 +1,220 @@
+namespace = scar
+
+# Notification settings menu
+country_event = {
+	id = scar.1
+	title = scar.1.name
+	desc = scar.1.desc
+	picture = GFX_evt_unity_symbol
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = scar_notifications_initialized }
+			}
+			set_country_flag = scar_notifications_initialized
+			set_country_flag = scar_notify_unity_enabled
+		}
+	}
+
+	option = {
+		name = scar.1.close
+	}
+
+	option = {
+		name = scar.1.unity_on
+		trigger = { has_country_flag = scar_notify_unity_enabled }
+		hidden_effect = {
+			remove_country_flag = scar_notify_unity_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.unity_off
+		trigger = {
+			NOT = { has_country_flag = scar_notify_unity_enabled }
+		}
+		hidden_effect = {
+			set_country_flag = scar_notify_unity_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_66_on
+		trigger = { has_country_flag = scar_notify_66_enabled }
+		hidden_effect = {
+			remove_country_flag = scar_notify_66_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_66_off
+		trigger = {
+			NOT = { has_country_flag = scar_notify_66_enabled }
+		}
+		hidden_effect = {
+			set_country_flag = scar_notify_66_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_75_on
+		trigger = { has_country_flag = scar_notify_75_enabled }
+		hidden_effect = {
+			remove_country_flag = scar_notify_75_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_75_off
+		trigger = {
+			NOT = { has_country_flag = scar_notify_75_enabled }
+		}
+		hidden_effect = {
+			set_country_flag = scar_notify_75_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_80_on
+		trigger = { has_country_flag = scar_notify_80_enabled }
+		hidden_effect = {
+			remove_country_flag = scar_notify_80_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	option = {
+		name = scar.1.progress_80_off
+		trigger = {
+			NOT = { has_country_flag = scar_notify_80_enabled }
+		}
+		hidden_effect = {
+			set_country_flag = scar_notify_80_enabled
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+}
+
+# Monthly notification check
+country_event = {
+	id = scar.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		is_ai = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = scar_notifications_initialized }
+			}
+			set_country_flag = scar_notifications_initialized
+			set_country_flag = scar_notify_unity_enabled
+		}
+
+		if = {
+			limit = {
+				has_agenda_selected = yes
+				council_agenda_progress_percent < 1
+				has_country_flag = scar_notify_unity_enabled
+				NOT = { has_country_flag = scar_notified_unity }
+				resource_stockpile_compare = {
+					resource = unity
+					value >= value:council_agenda_early_activation_cost
+				}
+			}
+			set_country_flag = scar_notified_unity
+			set_variable = {
+				which = scar_early_launch_cost
+				value = value:council_agenda_early_activation_cost
+			}
+			create_message = {
+				type = SCAR_COUNCIL_AGENDA_REMINDER
+				localization = SCAR_MESSAGE_ENOUGH_UNITY
+				days = 30
+				target = root
+				variable = {
+					type = variable
+					varname = scar_early_launch_cost
+					localization = COST
+					scope = root
+				}
+			}
+			clear_variable = scar_early_launch_cost
+		}
+
+		if = {
+			limit = {
+				has_agenda_selected = yes
+				has_country_flag = scar_notify_66_enabled
+				NOT = { has_country_flag = scar_notified_66 }
+				council_agenda_progress_percent >= 0.66
+			}
+			set_country_flag = scar_notified_66
+			create_message = {
+				type = SCAR_COUNCIL_AGENDA_REMINDER
+				localization = SCAR_MESSAGE_PROGRESS_66
+				days = 30
+				target = root
+			}
+		}
+
+		if = {
+			limit = {
+				has_agenda_selected = yes
+				has_country_flag = scar_notify_75_enabled
+				NOT = { has_country_flag = scar_notified_75 }
+				council_agenda_progress_percent >= 0.75
+			}
+			set_country_flag = scar_notified_75
+			create_message = {
+				type = SCAR_COUNCIL_AGENDA_REMINDER
+				localization = SCAR_MESSAGE_PROGRESS_75
+				days = 30
+				target = root
+			}
+		}
+
+		if = {
+			limit = {
+				has_agenda_selected = yes
+				has_country_flag = scar_notify_80_enabled
+				NOT = { has_country_flag = scar_notified_80 }
+				council_agenda_progress_percent >= 0.80
+			}
+			set_country_flag = scar_notified_80
+			create_message = {
+				type = SCAR_COUNCIL_AGENDA_REMINDER
+				localization = SCAR_MESSAGE_PROGRESS_80
+				days = 30
+				target = root
+			}
+		}
+	}
+}
+
+# Prepare notification state for the next Agenda
+country_event = {
+	id = scar.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		remove_country_flag = scar_notified_unity
+		remove_country_flag = scar_notified_66
+		remove_country_flag = scar_notified_75
+		remove_country_flag = scar_notified_80
+	}
+}

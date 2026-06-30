@@ -1,0 +1,21 @@
+﻿l_english:
+ edict_scar_notification_settings: "Council Agenda Notification Settings"
+ edict_scar_notification_settings_desc: "Configure notifications for the current Council Agenda."
+
+ scar.1.name: "Council Agenda Notifications"
+ scar.1.desc: "Show a notification when:"
+ scar.1.unity_on: "Enough Unity to launch early: §GOn§!"
+ scar.1.unity_off: "Enough Unity to launch early: §ROff§!"
+ scar.1.progress_66_on: "Council Agenda reaches 66% progress: §GOn§!"
+ scar.1.progress_66_off: "Council Agenda reaches 66% progress: §ROff§!"
+ scar.1.progress_75_on: "Council Agenda reaches 75% progress: §GOn§!"
+ scar.1.progress_75_off: "Council Agenda reaches 75% progress: §ROff§!"
+ scar.1.progress_80_on: "Council Agenda reaches 80% progress: §GOn§!"
+ scar.1.progress_80_off: "Council Agenda reaches 80% progress: §ROff§!"
+ scar.1.close: "Close"
+
+ SCAR_COUNCIL_AGENDA_REMINDER_TITLE: "Council Agenda Reminder"
+ SCAR_MESSAGE_ENOUGH_UNITY: "We have enough £unity£ Unity to launch the current Council Agenda early. Cost: £unity£$COST|0$."
+ SCAR_MESSAGE_PROGRESS_66: "The current Council Agenda has reached §Y66%§! progress."
+ SCAR_MESSAGE_PROGRESS_75: "The current Council Agenda has reached §Y75%§! progress."
+ SCAR_MESSAGE_PROGRESS_80: "The current Council Agenda has reached §Y80%§! progress."

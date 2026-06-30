@@ -1,0 +1,11 @@
+on_monthly_pulse_country = {
+	events = {
+		scar.2
+	}
+}
+
+on_agenda_finished = {
+	events = {
+		scar.3
+	}
+}

@@ -1,0 +1,17 @@
+scar_notification_settings = {
+	length = 1
+	icon = "GFX_edict_type_policy"
+
+	potential = {
+		is_country_type = default
+		is_ai = no
+	}
+
+	effect = {
+		hidden_effect = {
+			country_event = { id = scar.1 days = 0 }
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}
